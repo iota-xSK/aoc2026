@@ -29,18 +29,17 @@ fn main() {
 
     let contents = fs::read_to_string(file_path).expect("Should have been able to read the file");
 
-    let distance = contents
-        .chars()
-        .map(color_to_rem)
-        .filter(|s| s.is_some())
-        .map(|s| s.unwrap())
-        .fold((0, 0), |acc, program| {
-            let (position, distance) = step(acc.0, program);
-            println!("{}", distance);
-            (position, distance + acc.1)
-        });
 
     if &args[1] == "-1" {
-        println!("{:?}", distance);
+        let distance = contents
+            .chars()
+            .map(color_to_rem)
+            .filter(|s| s.is_some())
+            .map(|s| s.unwrap())
+            .fold((0, 0), |acc, program| {
+                let (position, distance) = step(acc.0, program);
+                (position, distance + acc.1)
+            }).1;
+        println!("{}", distance);
     }
 }
